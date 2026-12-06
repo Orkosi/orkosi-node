@@ -1,0 +1,42 @@
+{
+  "name": "@orkosi/node",
+  "version": "0.1.0",
+  "description": "The official Node.js library for the Orkosi API: create products, run tasks, publish to social networks and manage ads from your own code.",
+  "license": "MIT",
+  "homepage": "https://orkosi.com/build-with",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Orkosi/orkosi-node.git"
+  },
+  "keywords": [
+    "orkosi",
+    "sdk",
+    "api",
+    "ai-agents",
+    "mcp"
+  ],
+  "main": "lib/index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib",
+    "types",
+    "index.mjs",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
