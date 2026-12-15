@@ -10,7 +10,7 @@ networks, manage ads and read analytics from your own code or from an agent you 
 ## Install
 
 ```bash
-npm install github:Orkosi/orkosi-node
+npm install @orkosi/node
 ```
 
 ## First call

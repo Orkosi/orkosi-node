@@ -299,6 +299,10 @@ export interface McpResource {
   mcpInfo(): Promise<any>;
   /** Model Context Protocol endpoint (Streamable HTTP, stateless). POST /mcp */
   mcp(body: Body): Promise<any>;
+  /** Transport note: this address answers POST only (no server-sent events). GET /mcp/{profile} */
+  mcpDirectoryInfo(profile: PathValue): Promise<any>;
+  /** The same endpoint with the reduced tool list an assistant directory is given. POST /mcp/{profile} */
+  mcpDirectory(profile: PathValue, body: Body): Promise<any>;
 }
 
 /** meta */

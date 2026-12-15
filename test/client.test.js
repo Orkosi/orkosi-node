@@ -133,3 +133,25 @@ test('every area of the API is on the client, and the ES module entry exports th
   assert.equal(esm.default, Orkosi);
   assert.equal(esm.OrkosiError, OrkosiError);
 });
+
+test('both module formats are one library: orkosi-node/index.mjs re-exports what lib/index.js exports, nothing else', async () => {
+  const cjs = require('../lib/index.js');
+  const esm = await import('../index.mjs');
+  assert.equal(esm.default, cjs);
+  assert.equal(esm.Orkosi, cjs.Orkosi);
+  assert.equal(esm.OrkosiError, cjs.OrkosiError);
+  assert.equal(esm.OrkosiConnectionError, cjs.OrkosiConnectionError);
+  assert.equal(esm.version, cjs.version);
+  assert.equal(esm.apiVersion, cjs.apiVersion);
+  assert.deepEqual(Object.keys(esm).sort(), [
+    'Orkosi',
+    'OrkosiConnectionError',
+    'OrkosiError',
+    'apiVersion',
+    'default',
+    'version',
+  ]);
+  assert.match(cjs.version, /^\d+\.\d+\.\d+$/);
+  const client = new esm.Orkosi({ apiKey: 'ak_test', fetch: fakeFetch({ body: { data: {} } }).fetch });
+  assert.equal(typeof client.products.listProducts, 'function');
+});
